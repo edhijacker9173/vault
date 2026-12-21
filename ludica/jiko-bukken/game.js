@@ -1,4 +1,4 @@
-// Jiku Bukken (Room 203): two nights in a stigmatized flat. Fiction inspired by Matsubara Tanishi's real experiences.
+// Jiko Bukken (Room 203): two nights in a stigmatized flat. Fiction inspired by Matsubara Tanishi's real experiences.
 const $ = id => document.getElementById(id);
 const END = 36; // 23:00 + 36 x 10 min = 05:00
 
@@ -434,7 +434,7 @@ function end(k){
 const NOTE = `<p class="notes">Fictional story. Inspired by the real experiences of comedian Matsubara Tanishi, who lived in stigmatized properties for a TV segment, caught an "orb" on camera, and lived in an Osaka flat where a former tenant died in the toilet. Names and events here are invented. Sound on: turn your volume up, or use headphones. On iPhone, sound plays even in Silent mode.</p>`;
 function intro(n){
   const card = n===1
-    ? `<img class="cardart" src="art/hall.jpg" alt="An apartment corridor at dusk"><h2>JIKU BUKKEN <b>事故物件</b></h2><p class="sub">Room 203, Osaka</p><p>You are a struggling comedian in Osaka. A late-night variety show will pay you to spend one night alone in a stigmatized flat, with a camera running. Rent here is half the market rate. The listing says only: <i>"Disclosure: previous tenant deceased."</i></p><p>Survive until 05:00. Every action takes 10 minutes. Watch your dread. The camera sees what you do not.</p><button id="start">Enter the flat</button>${saved().night2?' <button id="skip">Go to Night 2</button>':''}${NOTE}`
+    ? `<img class="cardart" src="art/hall.jpg" alt="An apartment corridor at dusk"><h2>JIKO BUKKEN <b>事故物件</b></h2><p class="sub">Room 203, Osaka</p><p>You are a struggling comedian in Osaka. A late-night variety show will pay you to spend one night alone in a stigmatized flat, with a camera running. Rent here is half the market rate. The listing says only: <i>"Disclosure: previous tenant deceased."</i></p><p>Survive until 05:00. Every action takes 10 minutes. Watch your dread. The camera sees what you do not.</p><button id="start">Enter the flat</button>${saved().night2?' <button id="skip">Go to Night 2</button>':''}${NOTE}`
     : `<img class="cardart" src="art/rei.jpg" alt="A woman kneels at the wall, seen through a hole"><h2>NIGHT 2 <b>隣室</b></h2><p>Saturday. The producer wants more. <i>"Same flat, one more night. This time, knock on the walls."</i></p><p>The agent mentions, too casually, that Room 204 next door has been vacant since 2019. ${saved().kandaFree?'Room 203 feels lighter since you read Kanda-san his postcard. Lighter, but not empty.':'Kanda-san is still here. You can hear the tap before you open the door.'}</p><p>Survive until 05:00. Listen to the wall.</p><button id="start">Enter the flat</button>${NOTE}`;
   $('card').innerHTML = card; $('overlay').classList.remove('hidden');
   $('start').onclick = () => showPlan(n, () => begin(n));
