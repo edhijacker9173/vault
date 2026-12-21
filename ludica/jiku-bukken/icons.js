@@ -1,0 +1,57 @@
+/* ---------- Line icons for buttons ---------- */
+// Each action button gets an icon picked from its label. Header buttons are icon-only.
+const IC = {
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  camera:'<rect x="2" y="7" width="14" height="10" rx="1"/><path d="M16 11l6-3v8l-6-3z"/><circle cx="6" cy="10" r=".6" fill="currentColor"/>',
+  door:'<path d="M6 21V3h12v18M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/>',
+  closet:'<rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M10 11v3M14 11v3"/>',
+  box:'<path d="M3 8h18v12H3z"/><path d="M2 5h20v3H2zM10 12h4"/>',
+  toilet:'<path d="M7 3h6v6H7zM5 9h14c0 4-3 6-6 6h-1l1 6H8l1-6c-3 0-4-3-4-6z"/>',
+  moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+  hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5a1.5 1.5 0 0 1 3 0v8c0 4-3 8-7 8s-5-2-6-5l-1-3a1.5 1.5 0 0 1 2.6-1.4L8 14"/>',
+  ear:'<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0c0 1.5-2 2-2 3"/>',
+  salt:'<path d="M8 10h8l-1 11H9z"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M11 6.5h.01M13 6.5h.01M12 4.5h.01" stroke-width="2.5"/>',
+  flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 2-7 2 1 3 3 3 3 1-3 0-5 1-8z"/>',
+  incense:'<path d="M12 11v8M6 19h12l-1 3H7z"/><path d="M12 9c-2-2 2-3 0-5s1-2 1-2"/>',
+  torch:'<path d="M2 10h10v4H2z"/><path d="M12 9l5-3v12l-5-3"/><path d="M19 9l3-1.5M19 12h3M19 15l3 1.5"/>',
+  cup:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3c-1 1.5 1 2 0 4M12 3c-1 1.5 1 2 0 4"/>',
+  bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  drop:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+  speak:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="2.5"/>',
+  read:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  fridge:'<rect x="6" y="2" width="12" height="20" rx="1"/><path d="M6 9h12M9 5v2M9 12v3"/>',
+  drawer:'<rect x="3" y="5" width="18" height="14"/><path d="M3 12h18M10 8.5h4M10 15.5h4"/>',
+  water:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  mail:'<rect x="3" y="6" width="18" height="12"/><path d="M3 6l9 7 9-7"/>',
+  key:'<circle cx="7" cy="12" r="4"/><path d="M11 12h10M18 12v3M21 12v2"/>',
+  shoes:'<path d="M3 16c0-3 1-7 3-7s2 3 5 4 6 1 8 1 2 2 2 3H3z"/><path d="M3 19h18"/>',
+  shirt:'<path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z"/>',
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+  city:'<path d="M3 21V10h5v11M8 21V5h6v16M14 21v-8h7v8M2 21h20"/><path d="M10 8h2M10 12h2M10 16h2"/>',
+  wall:'<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/>',
+  go:'<path d="M5 12h13M12 6l6 6-6 6"/>',
+  leave:'<path d="M10 3H4v18h6M14 8l5 4-5 4M19 12H9"/>',
+  film:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  hint:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/>',
+  map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  sound:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  muted:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6"/>',
+  dot:'<circle cx="12" cy="12" r="3"/>',
+};
+const icon = (n, cls='ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]||IC.dot}</svg>`;
+// First matching rule wins, so the more specific words come first.
+const IC_RULES = [
+  [/front door and leave/i,'leave'], [/^(carry|pick up)/i,'bag'], [/down here|^drop/i,'drop'],
+  [/torch/i,'torch'], [/salt/i,'salt'], [/incense/i,'incense'], [/lighter|light /i,'flame'],
+  [/film|camera|viewfinder/i,'camera'], [/\bear\b/i,'ear'], [/osaka/i,'city'], [/knock|shoulder|break|push|feel/i,'hand'],
+  [/say|name|call|tell|kanda-san/i,'speak'], [/read|postcard|letter|notebook/i,'read'],
+  [/peephole|window|look/i,'eye'], [/tin box|search/i,'box'], [/closet/i,'closet'], [/toilet/i,'toilet'],
+  [/futon|rest|sleep/i,'moon'], [/tea|kettle/i,'cup'], [/fridge/i,'fridge'], [/drawer|cupboard/i,'drawer'],
+  [/sink|tap/i,'water'], [/mail slot|mailbox/i,'mail'], [/key/i,'key'], [/shoe|slipper/i,'shoes'],
+  [/laundry|shirt/i,'shirt'], [/air-con/i,'wind'], [/wall|partition/i,'wall'],
+  [/^go |^to the |→/i,'go'], [/back|step back|shut|close|leave it|^no/i,'back'],
+];
+const iconFor = t => (IC_RULES.find(([r])=>r.test(t))||[0,'dot'])[1];
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

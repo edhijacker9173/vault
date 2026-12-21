@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiku Bukken</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#e9e4d8;--red:#b3121b;--grey:#8a857b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--paper);font-family:'Special Elite',monospace}
+#app{max-width:960px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:100%}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--paper);padding-bottom:6px}
+h1{font-family:'Zen Antique',serif;font-size:clamp(18px,4vw,28px);letter-spacing:.05em}
+h1 span{color:var(--red)}
+.ttl{display:flex;align-items:center;gap:12px}
+#vaultBack{position:relative;z-index:11;background:#0b0b0b;font-size:13px;color:var(--grey);text-decoration:none;border:1.5px solid rgba(233,228,216,.32);padding:6px 9px;white-space:nowrap}
+body.invault #overlay{padding-top:72px}
+#vaultBack:hover{color:var(--paper);border-color:rgba(233,228,216,.85)}
+#card p.sub{margin:-6px 0 10px;color:var(--grey);font-size:14px;letter-spacing:.04em}
+.hud{display:flex;gap:14px;align-items:center;font-size:14px}
+.gauge{width:120px;height:12px;border:2px solid var(--paper);position:relative;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--red);transition:width .6s}
+#stage{position:relative;aspect-ratio:3/2;border:3px solid var(--paper);overflow:hidden;background:#111}
+#stage svg{width:100%;height:100%;display:block}
+.hot{cursor:pointer;outline:none}
+.hit{fill:transparent;stroke:transparent;stroke-width:3;transition:stroke .2s,fill .2s}
+.hot:hover .hit,.hot:focus .hit{stroke:rgba(233,228,216,.55);stroke-dasharray:10 8;fill:rgba(233,228,216,.05)}
+.lbl{font-size:26px!important}
+#panel{position:absolute;inset:0;z-index:5;display:none;background:#000;cursor:pointer}
+#panel img{width:100%;height:100%;object-fit:cover;display:block}
+#panel.show{display:block;animation:ink .35s ease-out}
+#panel.show img{animation:lurch 2.6s ease-out forwards}
+@keyframes ink{0%{background:#fff;opacity:0}30%{opacity:1}100%{background:#000}}
+@keyframes lurch{0%{transform:scale(1.18);filter:brightness(2.2) contrast(1.6)}12%{transform:scale(1.04);filter:brightness(1) contrast(1.2)}100%{transform:scale(1);filter:none}}
+.cardart{display:block;width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid var(--paper)}
+.hot:hover .lbl,.hot:focus .lbl{opacity:1}
+.lbl{opacity:0;transition:opacity .2s;font-family:'Special Elite';font-size:16px;fill:var(--paper);paint-order:stroke;stroke:#000;stroke-width:4px}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.85));mix-blend-mode:multiply}
+#cam{position:absolute;inset:0;pointer-events:none;display:none;border:10px solid rgba(0,0,0,.6)}
+#cam.on{display:block}
+#cam .rec{position:absolute;top:10px;left:14px;color:var(--red);font-size:14px;animation:blink 1s infinite}
+#cam .ret{position:absolute;inset:18%;border:1px dashed rgba(233,228,216,.4)}
+.camfx svg{filter:grayscale(1) contrast(1.5) brightness(.95) sepia(.2) hue-rotate(60deg)}
+@keyframes blink{50%{opacity:0}}
+#sfx{position:absolute;font-family:'Zen Antique';color:var(--paper);font-size:clamp(40px,10vw,96px);transform:rotate(-12deg);pointer-events:none;opacity:0;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 var(--red)}
+#sfx.show{animation:pop 1.4s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.5) rotate(-12deg)}15%{opacity:1;transform:scale(1.1) rotate(-12deg)}80%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-12deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translate(4px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,4px)}}
+#log{border:2px solid var(--paper);padding:12px 14px;min-height:120px;background:var(--ink);font-size:15px;line-height:1.6}
+#log p{margin-bottom:6px}
+#log p.hint{color:#e8c56a}
+#hint{margin:0 0 10px;padding:8px 12px;border-left:3px solid #e8c56a;background:rgba(232,197,106,.08);color:#f1dfae;font-size:15px;line-height:1.5}
+svg.ic{width:20px;height:20px;flex:none;display:block}
+header .hud button.mute{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0}
+header .hud button.mute{background:#0f0e0d;color:var(--paper);border:1.5px solid rgba(233,228,216,.32)}
+header .hud button.mute:hover{border-color:rgba(233,228,216,.85);background:#1b1917}
+header .hud button.mute[aria-pressed="true"]{color:var(--grey)}
+.slot{display:inline-flex;align-items:center;gap:6px}
+.slot svg.ic{width:18px;height:18px}
+.rhead{background:#000;color:#e8c56a;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;font-size:13px;padding:6px 10px;border:3px solid #000}
+/* ---------- Action buttons: tiles, rows and the movement dock ---------- */
+#actions{display:flex;flex-direction:column;gap:12px}
+.grp h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:normal;margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#actions .tile,#actions .row,#dock .chip,#dock .dt{color:var(--paper);background:#0f0e0d;border:1.5px solid rgba(233,228,216,.32);transition:border-color .15s,background .15s}
+#actions .tile:hover,#actions .row:hover,#dock .chip:hover,#dock .dt:hover{background:#1b1917;border-color:rgba(233,228,216,.85);color:var(--paper)}
+#actions .tile:active,#actions .row:active,#dock .chip:active{border-color:var(--red);background:#1d0f10}
+#actions .tile:focus-visible,#actions .row:focus-visible,#dock button:focus-visible{outline:2px solid #e8c56a;outline-offset:2px}
+#actions .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;font-size:14px;line-height:1.2;text-align:center}
+#actions .tile svg.ic{width:26px;height:26px;opacity:.9}
+#actions .tile .new{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#e8c56a;box-shadow:0 0 6px rgba(232,197,106,.7)}
+#actions .row{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;font-size:14px;line-height:1.3;text-align:left}
+#actions .row svg.ic{width:22px;height:22px}
+#actions .row.use{background:#22150e;border-color:#7a4a2a}
+#actions .row.use:hover{background:#2e1c13;border-color:#b0703f}
+#actions .row.red,#dock .chip.red{border-color:var(--red);color:#f2b8bb}
+#dock{display:flex;align-items:center;gap:8px}
+#moves{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+#dock .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 10px;border-style:dashed;border-radius:999px;font-size:14px;white-space:nowrap}
+#dock .chip svg.ic{width:18px;height:18px}
+#dock .dtools{display:none;gap:6px}
+#dock .dt{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#dock .dt.on{color:#e8c56a;border-color:#e8c56a}
+#dock .dt.new{background:#e8c56a;color:#000;border-color:#e8c56a}
+@media(max-width:640px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  #actions .tile{min-height:64px;padding:8px 6px}
+  .rows{grid-template-columns:1fr}
+  header #hintBtn,header #map{display:none}
+  #dock{position:sticky;bottom:0;z-index:8;margin:0 -12px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(5,5,5,.96);border-top:1px solid #2b2926}
+  #moves{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #dock .dtools{display:flex}
+  body.reading #dock{display:none}
+}
+#hintBtn.on{background:#000;color:#e8c56a;border-color:#e8c56a}
+#hintBtn.new{background:#e8c56a;color:#000;box-shadow:0 0 0 2px #e8c56a}
+.invtip{font-size:13px;color:#8a857b;margin-left:4px}
+#hint b{color:#e8c56a;margin-right:6px;font-weight:700}
+#log .ghost{color:var(--red)}
+#log .dim{color:var(--grey)}
+#actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font-family:inherit;font-size:14px;background:var(--paper);color:var(--ink);border:2px solid var(--paper);padding:8px 12px;cursor:pointer;min-height:40px}
+button:hover{background:var(--ink);color:var(--paper)}
+button.red{background:var(--red);border-color:var(--red);color:var(--paper)}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+#overlay .card{max-width:620px;max-height:calc(100vh - 40px);overflow-y:auto;overflow-x:hidden;border:3px solid var(--paper);padding:24px;background:#0b0b0b;line-height:1.7}
+#overlay h2{font-family:'Zen Antique';font-size:30px;margin-bottom:10px}
+#overlay h2 b{color:var(--red);font-weight:400}
+#overlay p{margin-bottom:12px}
+.notes{font-size:12px;color:var(--grey);border-top:1px solid #333;padding-top:8px}
+.hidden{display:none!important}
+#zone{position:absolute;inset:0;z-index:2}
+#zone svg{width:100%;height:100%;display:block}
+.zr{fill:rgba(0,0,0,0);stroke:rgba(233,228,216,.28);stroke-width:3;stroke-dasharray:12 10;transition:fill .2s,stroke .2s}
+.zr.door{stroke:rgba(233,228,216,.22);stroke-dasharray:4 10}
+.zr.hot204{stroke:var(--red)}
+.zhot{cursor:pointer;outline:none}
+.zhot:hover .zr,.zhot:focus .zr{fill:rgba(233,228,216,.1);stroke:var(--paper)}
+.zl{font-family:'Special Elite';font-size:30px;fill:var(--paper);paint-order:stroke;stroke:#000;stroke-width:7px;pointer-events:none}
+.zsmall{font-family:'Special Elite';font-size:26px;fill:#d8d2c4;paint-order:stroke;stroke:#000;stroke-width:6px}
+#inv{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
+#inv:empty{display:none}
+#inv .bag{color:var(--grey);margin-right:2px}
+#inv .slot{min-height:32px;padding:4px 10px;font-size:13px;background:#141414;color:var(--paper);border:2px solid var(--paper)}
+#inv .slot b{font-family:'Zen Antique';font-weight:400;color:var(--red)}
+#inv .slot.empty{border:2px dashed #444;color:#555;display:inline-flex;align-items:center}
+.mp.plain figcaption{border-top:0;background:#111;color:var(--paper)}
+.mp.plain.dimp figcaption{color:#b9b3a6}
+.pz{fill:transparent;cursor:pointer}
+.pz:hover{fill:rgba(233,228,216,.08)}
+.pz.here{fill:rgba(179,18,27,.10)}
+
+#view{position:relative}
+#sfx{position:fixed;z-index:8}
+#reader{max-width:620px;width:100%;margin:0 auto;border:3px solid var(--paper);background:#fff;padding:10px}
+#rpanels{display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.mp{background:#0b0b0b;border:3px solid #000;opacity:0;animation:pin .6s ease-out forwards}
+#rpanels.all .mp{animation:none;opacity:1}
+@keyframes pin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.pim{position:relative}
+.mp img{display:block;width:100%;height:auto}
+.mp figcaption{background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5;padding:8px 12px;border-top:3px solid #000}
+.mp.tp .tbox{height:clamp(90px,22vw,140px);display:flex;align-items:center;justify-content:center;background:#050505 radial-gradient(circle at 50% 50%,#1c1a17 0,#050505 70%)}
+.tbox .k,.k.ov{font-family:'Zen Antique';color:var(--paper);font-size:clamp(36px,9vw,64px);-webkit-text-stroke:1.5px #000;text-shadow:3px 3px 0 var(--red);transform:rotate(-8deg);display:inline-block}
+.k.ov{position:absolute;right:6%;top:8%}
+.mp.tp figcaption{background:#111;color:#e7a3a6;border-top-color:#333}
+.mp.dimp figcaption{color:var(--grey)}
+.rbar{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.rbar button{background:#0b0b0b;color:var(--paper);border-color:#0b0b0b}
+.hint{color:#555;font-size:12px}
+.jh{font-family:'Zen Antique';font-weight:400;font-size:16px;color:var(--grey);margin-top:4px}
+#log .strip{color:var(--paper)}
+#plan{display:block;width:100%;height:auto;margin:6px 0 10px;border:2px solid var(--paper)}
+
+.mute{min-height:30px;padding:4px 8px;font-size:12px}
+.mute[aria-pressed="true"]{background:var(--ink);color:var(--grey);border-color:var(--grey)}
+@media(max-width:520px){.cardart{aspect-ratio:2/1}header{flex-wrap:wrap;gap:6px}.hud{gap:8px;font-size:12px;flex-wrap:wrap}.gauge{width:80px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="ttl"><a id="vaultBack" href="../../index.html" hidden title="Back to The Vault" aria-label="Back to The Vault">&larr; Vault</a><h1>JIKU BUKKEN <span>事故物件</span></h1></div>
+  <div class="hud"><span id="night">Night 1</span><span id="clock">23:00</span><span>Dread</span><div class="gauge"><i id="g" style="width:10%"></i></div><button id="hintBtn" class="mute" aria-pressed="false" aria-label="Show hint" title="Hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/></svg></button><button id="map" class="mute" aria-label="Show floor plan" title="Floor plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button><button id="mute" class="mute" aria-pressed="false" aria-label="Mute sound" title="Sound on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button></div>
+</header>
+<div id="inv" aria-label="Items you are carrying"></div>
+
+<div id="view">
+<div id="stage">
+<svg viewBox="0 0 1402 935" xmlns="http://www.w3.org/2000/svg" aria-label="A dark, old Osaka apartment room at night">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+    <filter id="rough"><feTurbulence baseFrequency=".02" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+    <filter id="blur"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="shade" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence baseFrequency=".03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1402" height="935" fill="#0d0d0d"/>
+  <image id="bg" href="art/room.jpg" x="0" y="0" width="1402" height="935" preserveAspectRatio="xMidYMid slice"/>
+  <rect id="dim" width="1402" height="935" fill="#000" opacity="0" pointer-events="none"/>
+  <circle id="bulb" cx="702" cy="20" r="90" fill="url(#glow)" opacity=".8" pointer-events="none"/>
+  <text x="1111" y="176" font-size="20" fill="#d8d2c4" opacity=".75" text-anchor="middle" font-family="Zen Antique" pointer-events="none">便所</text>
+
+  <g class="hot" data-k="window" tabindex="0" role="button" aria-label="Window">
+    <rect class="hit" x="222" y="110" width="337" height="287"/>
+    <g id="winface" opacity="0" filter="url(#soft)"><ellipse cx="300" cy="322" rx="30" ry="44" fill="#d8d2c4" opacity=".45"/><ellipse cx="288" cy="314" rx="7" ry="9" fill="#000"/><ellipse cx="312" cy="314" rx="7" ry="9" fill="#000"/><ellipse cx="300" cy="346" rx="6" ry="10" fill="#000" opacity=".8"/></g>
+    <text class="lbl" x="390" y="100" text-anchor="middle">Window</text>
+  </g>
+  <g class="hot" data-k="closet" tabindex="0" role="button" aria-label="Closet">
+    <rect class="hit" x="571" y="105" width="382" height="526"/>
+    <circle id="eye" cx="762" cy="330" r="7" fill="#c0141f" opacity="0"/>
+    <text class="lbl" x="762" y="95" text-anchor="middle">Closet (oshiire)</text>
+  </g>
+  <g class="hot" data-k="toilet" tabindex="0" role="button" aria-label="Toilet door">
+    <rect class="hit" x="1000" y="96" width="216" height="543"/>
+    <rect id="tlight" x="1000" y="630" width="216" height="9" fill="#fff4d6" opacity="0"/>
+    <text class="lbl" x="1108" y="86" text-anchor="middle">Toilet</text>
+  </g>
+  <g class="hot" data-k="kotatsu" tabindex="0" role="button" aria-label="Kotatsu table and tin box">
+    <polygon class="hit" points="450,666 1030,666 1041,800 980,890 500,890 438,800"/>
+    <text class="lbl" x="740" y="650" text-anchor="middle">Kotatsu &amp; tin box</text>
+  </g>
+  <g class="hot" data-k="camera" tabindex="0" role="button" aria-label="TV camera">
+    <rect class="hit" x="1170" y="420" width="215" height="515"/>
+    <text class="lbl" x="1275" y="405" text-anchor="middle">Camera</text>
+  </g>
+  <g class="hot" data-k="futon" tabindex="0" role="button" aria-label="Futon">
+    <polygon class="hit" points="0,790 410,770 900,920 900,935 0,935"/>
+    <text class="lbl" x="240" y="760" text-anchor="middle">Futon</text>
+  </g>
+  <g class="hot" id="wall" data-k="wall" tabindex="0" role="button" aria-label="Wall to Room 204" style="display:none">
+    <polygon class="hit" points="0,0 205,80 205,700 0,800"/>
+    <text x="88" y="315" font-size="26" fill="#c0141f" text-anchor="middle" font-family="Zen Antique">204</text>
+    <text class="lbl" x="100" y="520" text-anchor="middle">Wall (204)</text>
+  </g>
+  <circle id="orb" cx="760" cy="380" r="34" fill="#f2ecdc" opacity="0" filter="url(#blur)" pointer-events="none"/>
+  <g id="figure" opacity="0" filter="url(#shade)" pointer-events="none" transform="translate(-484,-267) scale(2.67)">
+    <path d="M585 160 q12 -18 24 0 q6 30 -2 60 l10 120 h-44 l10 -120 q-8 -30 2 -60z" fill="#050505" fill-opacity=".85" stroke="#d8d2c4" stroke-opacity=".4" stroke-width="1.3"/>
+    <circle cx="592" cy="178" r="2.5" fill="#c0141f"/><circle cx="604" cy="178" r="2.5" fill="#c0141f"/>
+  </g>
+  <g id="figure2" opacity="0" filter="url(#shade)" pointer-events="none" transform="translate(-98,-175) scale(2.6)">
+    <path d="M52 175 q16 -22 32 0 q10 40 4 70 l14 120 h-64 l12 -120 q-8 -30 2 -70z" fill="#050505" fill-opacity=".85" stroke="#d8d2c4" stroke-opacity=".4" stroke-width="1.3"/>
+    <path d="M50 180 q-6 60 -2 110 M86 180 q8 60 4 110" stroke="#000" stroke-width="3" fill="none" opacity=".9"/>
+    <circle cx="74" cy="196" r="2.5" fill="#c0141f"/>
+  </g>
+</svg>
+<div id="zone" class="hidden"></div>
+<div id="panel" aria-hidden="true"><img alt=""></div>
+<div id="vignette"></div>
+<div id="cam"><span class="rec">● REC</span><div class="ret"></div></div>
+</div>
+<section id="reader" class="hidden" aria-live="polite"><div id="rpanels"></div><div class="rbar"><button id="rview">View room</button><span class="hint">Tap the strip to show all panels</span></div></section>
+</div>
+<div id="sfx"></div>
+
+<p id="hint" hidden></p>
+<div id="actions"></div>
+<div id="dock"><div id="moves" aria-label="Move to another room"></div><div class="dtools"><button id="dHint" class="dt" aria-label="Show hint" title="Hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/></svg></button><button id="dMap" class="dt" aria-label="Show floor plan" title="Floor plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button></div></div>
+<h3 class="jh">Journal</h3>
+<div id="log"></div>
+</div>
+
+<div id="overlay"><div class="card" id="card"></div></div>
+
+<script src="strips.js"></script>
+<script src="icons.js"></script>
+<script src="game.js"></script>
+<script src="world.js"></script>
+<script>
+/* When hosted inside The Vault, show the way back. */
+if (/\/ludica\//.test(location.pathname)) { document.getElementById('vaultBack').hidden = false; document.body.classList.add('invault'); }
+</script>
+</body>
+</html>
