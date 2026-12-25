@@ -128,33 +128,64 @@ button.red{background:var(--red);border-color:var(--red);color:var(--paper)}
 #inv .slot{min-height:32px;padding:4px 10px;font-size:13px;background:#141414;color:var(--paper);border:2px solid var(--paper)}
 #inv .slot b{font-family:'Zen Antique';font-weight:400;color:var(--red)}
 #inv .slot.empty{border:2px dashed #444;color:#555;display:inline-flex;align-items:center}
-.mp.plain figcaption{border-top:0;background:#111;color:var(--paper)}
-.mp.plain.dimp figcaption{color:#b9b3a6}
 .pz{fill:transparent;cursor:pointer}
 .pz:hover{fill:rgba(233,228,216,.08)}
 .pz.here{fill:rgba(179,18,27,.10)}
 
 #view{position:relative}
 #sfx{position:fixed;z-index:8}
-#reader{max-width:620px;width:100%;margin:0 auto;border:3px solid var(--paper);background:#fff;padding:10px}
+#reader{margin:0 auto;border:3px solid var(--paper);background:#f4f1e8;padding:10px;max-width:100%}
 #rpanels{display:flex;flex-direction:column;gap:10px;cursor:pointer}
-.mp{background:#0b0b0b;border:3px solid #000;opacity:0;animation:pin .6s ease-out forwards}
-#rpanels.all .mp{animation:none;opacity:1}
+.mpage{position:relative}
+.mp{position:absolute;margin:0;opacity:0;animation:pin .5s ease-out forwards}
+.mp.ins{z-index:2}
+.mpage .mp:last-child .pim img{animation:push 1.6s ease-out both;animation-delay:inherit}
+#rpanels.all .mp,#rpanels.all .pim img{animation:none!important;opacity:1}
 @keyframes pin{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
-.pim{position:relative}
-.mp img{display:block;width:100%;height:auto}
-.mp figcaption{background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5;padding:8px 12px;border-top:3px solid #000}
-.mp.tp .tbox{height:clamp(90px,22vw,140px);display:flex;align-items:center;justify-content:center;background:#050505 radial-gradient(circle at 50% 50%,#1c1a17 0,#050505 70%)}
-.tbox .k,.k.ov{font-family:'Zen Antique';color:var(--paper);font-size:clamp(36px,9vw,64px);-webkit-text-stroke:1.5px #000;text-shadow:3px 3px 0 var(--red);transform:rotate(-8deg);display:inline-block}
-.k.ov{position:absolute;right:6%;top:8%}
-.mp.tp figcaption{background:#111;color:#e7a3a6;border-top-color:#333}
-.mp.dimp figcaption{color:var(--grey)}
+@keyframes push{0%{transform:scale(1.08)}100%{transform:none}}
+.pim{position:absolute;inset:0;background:#0b0b0b}
+.mp img{display:block;width:100%;height:100%;object-fit:cover}
+.pol{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pol polygon{fill:none;stroke:#000;stroke-width:3.5;stroke-linejoin:miter}
+.pol polygon.w{stroke:#f4f1e8;stroke-width:14}
+.cap{position:absolute;z-index:3;max-width:min(78%,340px);background:#f4f1e8;color:var(--ink);border:2px solid #000;font-size:15px;line-height:1.4;padding:6px 10px}
+.cap.at-tl{left:8px;top:8px}.cap.at-tr{right:8px;top:8px}.cap.at-bl{left:8px;bottom:8px}.cap.at-br{right:8px;bottom:8px}
+.mp.tp .pim{background:#050505 radial-gradient(circle,#24211d 1px,transparent 1.4px) 0 0/7px 7px}
+.mp.tp .cap{background:#0b0b0b;color:#efc0c2;border-color:#5a5650}
+.mp.tp.dimp .cap{color:#c9c3b6}
+.cap.at-mid{left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(80%,440px);text-align:center}
+.mp .k{position:absolute;z-index:3;font-family:'Zen Antique';color:var(--paper);font-size:clamp(32px,4.6vw,60px);line-height:1;-webkit-text-stroke:1.5px #000;text-shadow:3px 3px 0 var(--red);transform:rotate(-10deg);pointer-events:none}
+.k.at-tl{right:14%;bottom:12%}.k.at-tr{left:14%;bottom:12%}.k.at-bl{right:14%;top:12%}.k.at-br{left:9%;top:14%}
+.k.at-mid{left:4%;top:8%;font-size:clamp(28px,3.4vw,46px)}
+@media(max-width:640px){.cap{font-size:13px;line-height:1.35;padding:5px 7px;max-width:88%}.cap.at-tl,.cap.at-bl{left:5px}.cap.at-tr,.cap.at-br{right:5px}}
 .rbar{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
 .rbar button{background:#0b0b0b;color:var(--paper);border-color:#0b0b0b}
 .hint{color:#555;font-size:12px}
 .jh{font-family:'Zen Antique';font-weight:400;font-size:16px;color:var(--grey);margin-top:4px}
 #log .strip{color:var(--paper)}
 #plan{display:block;width:100%;height:auto;margin:6px 0 10px;border:2px solid var(--paper)}
+
+/* Phones: the side column dissolves into the page. */
+#side{display:contents}
+#app>header{order:-2}#inv{order:-1}
+/* Desktop: scene on the left, every control on the right, all within one screen. */
+@media(min-width:900px){
+  #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,27vw,360px);grid-template-rows:auto minmax(0,1fr);gap:12px 16px;height:100vh;height:100dvh;min-height:440px;max-width:1600px;padding:12px 16px}
+  #app>header{grid-column:1/-1}
+  #view{min-height:0;height:100%;container-type:size;display:flex;align-items:flex-start;justify-content:center}
+  #stage{width:min(100cqw,150cqh);flex:none}
+  #reader{flex:none}
+  #side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4a463f transparent}
+  #side>*{flex:none}
+  #hint{margin:0}
+  #actions .tile{min-height:68px;padding:8px 4px;font-size:13px}
+  #side .rows{grid-template-columns:1fr;gap:6px}
+  #actions .row{min-height:42px;padding:6px 10px}
+  #actions .grp{width:100%}
+  #dock{padding-top:2px}
+  .jh{margin:0 0 -6px}
+  #log{flex:1 1 90px;min-height:90px;overflow-y:auto;font-size:14px;line-height:1.5;padding:10px 12px;border-width:1.5px;border-color:rgba(233,228,216,.32);scrollbar-width:thin;scrollbar-color:#4a463f transparent}
+}
 
 .mute{min-height:30px;padding:4px 8px;font-size:12px}
 .mute[aria-pressed="true"]{background:var(--ink);color:var(--grey);border-color:var(--grey)}
@@ -167,7 +198,6 @@ button.red{background:var(--red);border-color:var(--red);color:var(--paper)}
   <div class="ttl"><a id="vaultBack" href="../../index.html" hidden title="Back to The Vault" aria-label="Back to The Vault">&larr; Vault</a><h1>JIKO BUKKEN <span>事故物件</span></h1></div>
   <div class="hud"><span id="night">Night 1</span><span id="clock">23:00</span><span>Dread</span><div class="gauge"><i id="g" style="width:10%"></i></div><button id="hintBtn" class="mute" aria-pressed="false" aria-label="Show hint" title="Hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/></svg></button><button id="map" class="mute" aria-label="Show floor plan" title="Floor plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button><button id="mute" class="mute" aria-pressed="false" aria-label="Mute sound" title="Sound on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button></div>
 </header>
-<div id="inv" aria-label="Items you are carrying"></div>
 
 <div id="view">
 <div id="stage">
@@ -233,21 +263,25 @@ button.red{background:var(--red);border-color:var(--red);color:var(--paper)}
 <div id="vignette"></div>
 <div id="cam"><span class="rec">● REC</span><div class="ret"></div></div>
 </div>
-<section id="reader" class="hidden" aria-live="polite"><div id="rpanels"></div><div class="rbar"><button id="rview">View room</button><span class="hint">Tap the strip to show all panels</span></div></section>
+<section id="reader" class="hidden" aria-live="polite"><div id="rpanels"></div><div class="rbar"><button id="rview">View room</button><span class="hint">Tap the page to show all panels</span></div></section>
 </div>
 <div id="sfx"></div>
 
+<aside id="side">
+<div id="inv" aria-label="Items you are carrying"></div>
 <p id="hint" hidden></p>
 <div id="actions"></div>
 <div id="dock"><div id="moves" aria-label="Move to another room"></div><div class="dtools"><button id="dHint" class="dt" aria-label="Show hint" title="Hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/></svg></button><button id="dMap" class="dt" aria-label="Show floor plan" title="Floor plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button></div></div>
 <h3 class="jh">Journal</h3>
 <div id="log"></div>
+</aside>
 </div>
 
 <div id="overlay"><div class="card" id="card"></div></div>
 
 <script src="strips.js"></script>
 <script src="icons.js"></script>
+<script src="manga.js"></script>
 <script src="game.js"></script>
 <script src="world.js"></script>
 <script>
