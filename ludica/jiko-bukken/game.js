@@ -101,20 +101,9 @@ function flush(){
   page(pages[0]);
 }
 function page(p){
-  const box = $('rpanels');
-  box.innerHTML = ''; box.classList.remove('all');
-  if (p.grp){ const h=document.createElement('div'); h.className='rhead'; h.textContent=p.grp; box.appendChild(h); }
-  p.items.forEach((it,i)=>{
-    const f = document.createElement('figure');
-    f.className = 'mp' + (it.txt ? ' tp' : '') + (it.plain ? ' plain' : '') + (it.dim ? ' dimp' : '');
-    f.style.animationDelay = (i*0.7)+'s';
-    f.innerHTML = (it.plain ? '' : it.txt
-        ? `<div class="tbox"><span class="k">${it.k || (it.dim ? 'ブーッ' : '……')}</span></div>`
-        : `<div class="pim"><img src="${it.img}" alt="">${it.k?`<span class="k ov">${it.k}</span>`:''}</div>`)
-      + (it.cap ? `<figcaption>${it.cap}</figcaption>` : '');
-    box.appendChild(f);
-  });
+  RD.cur = p;
   showReader(true);
+  drawManga(p);
   $('rview').textContent = RD.next.length ? 'Next' : RD.after ? 'Continue' : 'View room';
   const top = $('reader').getBoundingClientRect().top + window.scrollY - 8;
   if (Math.abs(window.scrollY - top) > 40) window.scrollTo({top, behavior:'smooth'});
@@ -125,6 +114,7 @@ function showReader(on){
   $('reader').classList.toggle('hidden', !on);
   $('stage').classList.toggle('hidden', on);
 }
+let rszT; window.addEventListener('resize', ()=>{ clearTimeout(rszT); rszT=setTimeout(()=>{ if (RD.open && RD.cur) drawManga(RD.cur, true); }, 120); });
 $('rpanels').onclick = () => $('rpanels').classList.add('all');
 $('rview').onclick = () => {
   if (RD.next.length){ page(RD.next.shift()); return; }
