@@ -1,0 +1,43 @@
+:root{--gold:#c9a45c;--bg:#0d0c0a;--ink:#e8dcc0;--w:190px;--h:285px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#2a2214 0,var(--bg) 60%);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.top{text-align:center;padding:24px 16px 6px;position:relative}
+.top > .back{position:absolute;left:18px;top:24px;color:var(--gold);text-decoration:none;font-size:14px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-variant:small-caps;letter-spacing:.14em;color:var(--gold);font-weight:600}
+h1{margin:0;font-size:2.2rem}.top p{opacity:.7;margin:6px auto 0;max-width:560px}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px;align-items:center}
+label{font-size:13px;opacity:.85}
+button,select{background:#15110a;color:var(--gold);border:1px solid var(--gold);padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+button{background:transparent}button:hover,button.on{background:var(--gold);color:#000}
+.table{padding:20px;display:flex;justify-content:center}
+.row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pos{font-size:12px;letter-spacing:.08em;opacity:.75;text-align:center;max-width:var(--w)}
+.celtic{display:grid;grid-template-columns:repeat(4,auto);grid-template-rows:repeat(4,auto);gap:14px 22px;--w:120px;--h:180px}
+.celtic .pos{font-size:10px}
+.celtic .c1{grid-area:2/2}.celtic .c2{grid-area:2/2;z-index:3;transform:translate(34px,42px) rotate(90deg)}.celtic .c2 .pos{transform:rotate(-90deg)}
+.celtic .c3{grid-area:3/2}.celtic .c4{grid-area:2/1}.celtic .c5{grid-area:1/2}.celtic .c6{grid-area:2/3}.celtic .c7{grid-area:4/4}.celtic .c8{grid-area:3/4}.celtic .c9{grid-area:2/4}.celtic .c10{grid-area:1/4}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;max-width:1100px;--w:150px;--h:225px}
+.card{width:var(--w);height:var(--h);perspective:1000px;cursor:pointer;transition:filter .3s}
+.card:hover{filter:drop-shadow(0 0 14px rgba(201,164,92,.55))}.card:focus-visible{outline:2px solid var(--gold)}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.2,.2,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background-size:cover;background-position:center}
+.face.back{background-color:#15110a;background-image:repeating-linear-gradient(45deg,#1b150b 0 10px,#120e07 10px 20px)}
+.front{transform:rotateY(180deg);background:linear-gradient(160deg,#2b2416,#0f0d08)}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sym{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;color:rgba(201,164,92,.35)}
+.rev .art,.rev .sym{transform:rotate(180deg)}
+.num{position:absolute;top:5px;left:0;right:0;text-align:center;color:var(--gold);text-shadow:0 0 6px #000;font-size:13px;z-index:2}
+.title{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:20px 4px 7px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-variant:small-caps;letter-spacing:.1em;font-size:16px;z-index:2}
+.celtic .title{font-size:12px;padding-top:14px}
+#panel{max-width:640px;margin:10px auto 40px;padding:0 20px;opacity:0;transform:translateY(16px);transition:.6s}
+#panel.show{opacity:1;transform:none}
+#panel h2{margin:0 0 4px;font-size:1.6rem}
+.where{color:var(--gold);font-size:14px;margin-bottom:4px}.kw{opacity:.7;font-style:italic;margin-bottom:10px}
+.box{border-left:2px solid var(--gold);padding:4px 14px;margin:10px 0}.box b{color:var(--gold)}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{padding:5px 14px}
+.foot{text-align:center;opacity:.55;font-size:12px;padding:0 16px 30px}
+@media(max-width:760px){.celtic{gap:10px;--w:80px;--h:120px}.celtic .title{font-size:9px}.celtic .pos{display:none}.top > .back{position:static;display:block;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.inner,#panel{transition:none}}
+@media(max-width:480px){.bar label{max-width:100%;min-width:0}.bar select{max-width:100%}.celtic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:18px 10px;padding:0 10px}.celtic > .slot{grid-area:auto;transform:none;z-index:auto}.celtic .c2 .pos{transform:none}.celtic .pos{display:block;font-size:10px}}
